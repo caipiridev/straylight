@@ -1,0 +1,35 @@
+{
+  "name": "ta",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "npm run build:wallet && npm run build:visitor && vite",
+    "build": "npm run build:wallet && npm run build:visitor && vite build --mode desktop",
+    "dev:visitor": "vite visitor --config vite.config.ts --port 5174",
+    "build:visitor": "vite build visitor --config vite.config.ts --base ./",
+    "preview": "vite preview",
+    "check": "svelte-check --tsconfig ./tsconfig.app.json && tsc -p tsconfig.node.json",
+    "tauri": "tauri",
+    "build:wallet": "vite build --mode wallet --outDir wallet-dist",
+    "desktop": "tauri dev",
+    "bundle": "tauri build --bundles app"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@tauri-apps/cli": "^2.13.1",
+    "@tsconfig/svelte": "^5.0.9",
+    "@types/node": "^26.6.12",
+    "prettier": "^3.10.3",
+    "prettier-plugin-svelte": "^4.2.0",
+    "svelte": "^5.62.0",
+    "svelte-check": "^4.8.1",
+    "typescript": "~6.0.3",
+    "vite": "^8.4.5"
+  },
+  "dependencies": {
+    "@mysten/sui": "^3.2.0",
+    "@tauri-apps/api": "^2.13.0",
+    "@wallet-standard/app": "^1.1.1"
+  }
+}

@@ -1,0 +1,7 @@
+[package]
+name = "rusty_shop"
+edition = "2024"
+
+# Built inside the builder-scaffold, which holds the world sources in vendor/.
+[dependencies]
+core = { local = "../../../vendor/world-contracts/contracts/core" }

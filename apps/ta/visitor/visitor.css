@@ -1,0 +1,101 @@
+@font-face {
+  font-family: Oxanium;
+  src: url('../src/fonts/Oxanium.ttf?inline') format('truetype');
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  color: #f5eadc;
+  background: #15110e;
+  font: 16px/1.5 'Avenir Next', 'Segoe UI', system-ui, sans-serif;
+  --panel: #231c16;
+  --line: #4b3b2e;
+  --muted: #c4b099;
+  --ember: #ffb46f;
+  --display: Oxanium, 'Avenir Next', system-ui, sans-serif;
+}
+* { box-sizing: border-box }
+body { margin: 0 }
+header, main, footer { width: min(1120px, calc(100% - 40px)); margin-inline: auto }
+header, footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-block: 18px }
+header a, footer a { color: var(--ember); text-underline-offset: .25em; font-size: .85rem }
+header nav { display: flex; flex-wrap: wrap; gap: 12px 24px }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none }
+.brand svg { flex: none }
+.brand span { color: var(--muted); font-weight: 550; font-size: .8rem; letter-spacing: .02em }
+.hero { position: relative; isolation: isolate; display: grid; align-items: end; min-height: 410px; border: 1px solid var(--line); background: #241a13; overflow: hidden }
+.hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 54%; z-index: -2 }
+.hero::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #130e0af2 4%, #170f09bf 33%, transparent 76%), linear-gradient(0deg,#170f0ac9,transparent 55%) }
+.intro { padding: clamp(24px, 5vw, 58px) }
+.eyebrow { font: 650 .71rem/1.5 ui-monospace, monospace; color: var(--ember); letter-spacing: .13em }
+h1, h2, h3, p { margin: 0 }
+h1 { margin-block: 12px 16px; font: 700 clamp(2.65rem, 8vw, 5.7rem)/.97 var(--display); letter-spacing: -.055em; text-wrap: balance }
+.intro p { font-size: clamp(.9rem, 2vw, 1.15rem); color: #fff3e0 }
+.hero-action { display: inline-block; margin-top: 24px; padding: 9px 14px; color: #28170d; background: var(--ember); font-weight: 650; text-decoration: none }
+.hero-action:hover { background: #ffcf9f }
+.policy { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-top: 0; background: var(--panel); margin-block: 0 }
+.policy > div { padding: 18px 22px }
+.policy > div + div { border-left: 1px solid var(--line) }
+.policy strong { display: block; margin-block: 5px 2px }
+.policy p, .stock-head p, footer, small { color: var(--muted); font-size: .85rem }
+section { margin-block: 36px }
+.stock-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: 14px; margin-bottom: 14px }
+h2 { font: 700 1.5rem/1.2 var(--display); letter-spacing: -.035em }
+.tools { display: flex; flex-wrap: wrap; gap: 8px }
+input, button { padding: 8px 12px; min-height: 42px; background: var(--panel); color: inherit; border: 1px solid var(--line); border-radius: 0; font: inherit }
+input { width: min(100%, 220px) }
+button { cursor: pointer; color: var(--ember) }
+button:hover:not(:disabled) { border-color: var(--ember) }
+button:disabled { opacity: .6; cursor: wait }
+:focus-visible { outline: 2px solid var(--ember); outline-offset: 3px }
+.bays { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; align-items: start }
+article { background: var(--panel); border: 1px solid var(--line); min-width: 0 }
+.bay-head { display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 18px 18px 12px }
+h3 { font: 700 1.65rem/1.15 var(--display); margin-block: 3px }
+.bay-id, .power, .capacity { font: .78rem/1.4 ui-monospace, monospace }
+.power { color: var(--muted); border: 1px solid var(--line); padding: 3px 6px }
+.powered { color: #c2e0b0; border-color: #627551 }
+.capacity { display: grid; grid-template-columns: auto auto; justify-content: space-between; column-gap: 8px; align-items: center; color: var(--muted); padding: 0 18px 15px }
+.capacity span { text-align: right }
+progress { grid-column: 1 / -1; width: 100%; height: 8px; margin-top: 7px; accent-color: var(--ember) }
+table { width: 100%; border-collapse: collapse }
+thead { background: #302419; color: var(--ember) }
+th, td { padding: 8px 18px; text-align: left; font-size: .9rem; overflow-wrap: anywhere }
+:is(th,td):last-child { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums }
+thead th { font: 650 .72rem/1.5 ui-monospace, monospace; text-transform: uppercase; letter-spacing: .1em }
+tbody th { font-weight: 500 }
+tbody small { display: block }
+tbody tr:nth-child(even) { background: #2a2119 }
+.bay-message, .notice { padding: 12px 18px; color: var(--muted) }
+.notice { border: 1px solid var(--line); margin-bottom: 14px }
+.saved-balances { border-top: 1px solid var(--line); color: var(--ember); font-size: .85rem }
+footer { border-top: 1px solid var(--line); flex-wrap: wrap }
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 18px }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+@media (max-width: 700px) {
+  .hero { min-height: 340px }
+  .hero img { object-position: 63% center }
+  .bays, .policy { grid-template-columns: 1fr }
+  .policy > div + div { border-left: 0; border-top: 1px solid var(--line) }
+}
+@media (max-width: 380px) {
+  header, main, footer { width: calc(100% - 24px) }
+  .brand span { max-width: 110px }
+  .capacity, .bay-head, th, td { padding-inline: 12px }
+}
+
+.access-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 10px 6px }
+.access-controls select { max-width: 100%; min-height: 42px; padding: 6px; border: 1px solid var(--line); background: var(--panel); color: inherit; font: inherit }
+.wallet-help { margin-top: 6px }
+.characters { list-style: none; padding: 0; margin: 8px 0 }
+.characters li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; padding-block: 5px }
+.characters li + li { border-top: 1px solid var(--line) }
+.characters b { color: var(--muted); font-size: .85rem }
+.characters .listed { color: #c2e0b0 }
+.bar > p, .menu p { color: var(--muted); font-size: .9rem }
+.menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 12px; margin-top: 14px }
+.menu article { padding: 18px; display: flex; flex-direction: column; align-items: start; gap: 8px }
+.menu h3 { font-size: 1.4rem }
+.menu button { margin-top: auto }
+.bar .bar-receipt { color: #c2e0b0; margin-top: 12px }
